@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scaled=1.0">
+  <title>GlowUp Beauty</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="login-body">
+
+<script>
+if (localStorage.getItem("isLoggedIn") !== "true") {
+  window.location.href = "login.html";
+}
+</script>
+
+<!-- Navbar -->
+<nav class="navbar">
+  <div class="logo">GlowUp ✨</div>
+  <input class="search" placeholder="Search makeup & skincare">
+
+  <!-- Menu Dropdown -->
+  <div class="menu-dropdown">
+    <button class="menu-btn" onclick="toggleMenu()">Menu ▾</button>
+    <div class="menu-content" id="menu-content">
+      
+      <!-- Latest -->
+      <div class="menu-section">
+        <div class="menu-header" onclick="toggleMenuSection(this)">Latest ▸</div>
+        <div class="menu-items">
+          <div class="menu-item" onclick="showBrand('latest')">Huda Glow Serum</div>
+          <div class="menu-item" onclick="showBrand('latest')">MAC Nude Lipstick</div>
+          <div class="menu-item" onclick="showBrand('latest')">Sugar Air Kiss Powder</div>
+        </div>
+      </div>
+
+      <!-- Sugar -->
+      <div class="menu-section">
+        <div class="menu-header" onclick="toggleMenuSection(this)">Sugar ▸</div>
+        <div class="menu-items">
+          <div class="menu-item" onclick="showBrand('sugar')">Sugar Lipstick</div>
+          <div class="menu-item" onclick="showBrand('sugar')">Sugar Foundation</div>
+          <div class="menu-item" onclick="showBrand('sugar')">Sugar Kajal</div>
+          <div class="menu-item" onclick="showBrand('sugar')">Sugar Blush</div>
+          <div class="menu-item" onclick="showBrand('sugar')">Sugar Compact</div>
+        </div>
+      </div>
+
+      <!-- MAC -->
+      <div class="menu-section">
+        <div class="menu-header" onclick="toggleMenuSection(this)">MAC ▸</div>
+        <div class="menu-items">
+          <div class="menu-item" onclick="showBrand('mac')">MAC Lipstick</div>
+          <div class="menu-item" onclick="showBrand('mac')">MAC Foundation</div>
+          <div class="menu-item" onclick="showBrand('mac')">MAC Mascara</div>
+          <div class="menu-item" onclick="showBrand('mac')">MAC Blush</div>
+          <div class="menu-item" onclick="showBrand('mac')">MAC Compact</div>
+        </div>
+      </div>
+
+      <!-- Lakmé -->
+      <div class="menu-section">
+        <div class="menu-header" onclick="toggleMenuSection(this)">Lakmé ▸</div>
+        <div class="menu-items">
+          <div class="menu-item" onclick="showBrand('lakme')">Lakme Kajal</div>
+          <div class="menu-item" onclick="showBrand('lakme')">Lakme Foundation</div>
+          <div class="menu-item" onclick="showBrand('lakme')">Lakme Lipstick</div>
+          <div class="menu-item" onclick="showBrand('lakme')">Lakme Sunscreen</div>
+          <div class="menu-item" onclick="showBrand('lakme')">Lakme Compact</div>
+        </div>
+      </div>
+
+      <!-- Huda Beauty -->
+      <div class="menu-section">
+        <div class="menu-header" onclick="toggleMenuSection(this)">Huda Beauty ▸</div>
+        <div class="menu-items">
+          <div class="menu-item" onclick="showBrand('huda')">Huda Palette</div>
+          <div class="menu-item" onclick="showBrand('huda')">Huda Lipstick</div>
+          <div class="menu-item" onclick="showBrand('huda')">Huda Foundation</div>
+          <div class="menu-item" onclick="showBrand('huda')">Huda Primer</div>
+          <div class="menu-item" onclick="showBrand('huda')">Huda Concealer</div>
+        </div>
+      </div>
+
+      <!-- Faces Canada -->
+      <div class="menu-section">
+        <div class="menu-header" onclick="toggleMenuSection(this)">Faces Canada ▸</div>
+        <div class="menu-items">
+          <div class="menu-item" onclick="showBrand('faces')">Faces Kajal</div>
+          <div class="menu-item" onclick="showBrand('faces')">Faces Lipstick</div>
+          <div class="menu-item" onclick="showBrand('faces')">Faces Foundation</div>
+          <div class="menu-item" onclick="showBrand('faces')">Faces Blush</div>
+          <div class="menu-item" onclick="showBrand('faces')">Faces Compact</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="cart-icon" onclick="toggleCart()">🛒 <span id="cart-count">0</span></div>
+</nav>
+
+<!-- Hero -->
+<section class="hero">
+  <div class="hero-content">
+    <h1>GlowUp Beauty ✨</h1>
+    <p>Discover the latest makeup & skincare trends. Fresh drops you don’t want to miss!</p>
+    <button onclick="showBrand('latest')">Shop Latest 🔥</button>
+  </div>
+</section>
+
+<!-- About -->
+<section class="about">
+  <h2>About GlowUp</h2>
+  <p>GlowUp Beauty is your one-stop destination for premium makeup and skincare products from top brands. We curate the finest products to make you look and feel your best. Shop your favorites and explore new arrivals with ease.</p>
+</section>
+
+<!-- Brands -->
+<section class="brands">
+  <div class="brand-card" onclick="showBrand('latest')">Latest</div>
+  <div class="brand-card" onclick="showBrand('sugar')">Sugar</div>
+  <div class="brand-card" onclick="showBrand('mac')">MAC</div>
+  <div class="brand-card" onclick="showBrand('lakme')">Lakmé</div>
+  <div class="brand-card" onclick="showBrand('huda')">Huda Beauty</div>
+  <div class="brand-card" onclick="showBrand('faces')">Faces Canada</div>
+</section>
+
+<!-- Products -->
+<section class="products">
+  <!-- Latest -->
+  <div class="product-card latest" data-name="Huda Glow Serum" data-price="2799">
+    Huda Glow Serum ₹2799
+    <div class="qty"><button onclick="updateQty(this,-1)">−</button><span>0</span><button onclick="updateQty(this,1)">+</button></div>
+  </div>
+  <div class="product-card latest" data-name="MAC Nude Lipstick" data-price="1899">
+    MAC Nude Lipstick ₹1899
+    <div class="qty"><button onclick="updateQty(this,-1)">−</button><span>0</span><button onclick="updateQty(this,1)">+</button></div>
+  </div>
+  <div class="product-card latest" data-name="Sugar Air Kiss Powder" data-price="599">
+    Sugar Air Kiss Powder ₹599
+    <div class="qty"><button onclick="updateQty(this,-1)">−</button><span>0</span><button onclick="updateQty(this,1)">+</button></div>
+  </div>
+
+  <!-- Sugar -->
+  <div class="product-card sugar" data-name="Sugar Lipstick" data-price="599">Sugar Lipstick ₹599<div class="qty"><button onclick="updateQty(this,-1)">−</button><span>0</span><button onclick="updateQty(this,1)">+</button></div></div>
+  <div class="product-card sugar" data-name="Sugar Foundation" data-price="899">Sugar Foundation ₹899<div class="qty"><button onclick="updateQty(this,-1)">−</button><span>0</span><button onclick="updateQty(this,1)">+</button></div></div>
+  <div class="product-card sugar" data-name="Sugar Kajal" data-price="399">Sugar Kajal ₹399<div class="qty"><button onclick="updateQty(this,-1)">−</button><span>0</span><button onclick="updateQty(this,1)">+</button></div></div>
+  <div class="product-card sugar" data-name="Sugar Blush" data-price="499">Sugar Blush ₹499<div class="qty"><button onclick="updateQty(this,-1)">−</button><span>0</span><button onclick="updateQty(this,1)">+</button></div></div>
+  <div class="product-card sugar" data-name="Sugar Compact" data-price="349">Sugar Compact ₹349<div class="qty"><button onclick="updateQty(this,-1)">−</button><span>0</span><button onclick="updateQty(this,1)">+</button></div></div>
+
+  <!-- MAC -->
+  <div class="product-card mac" data-name="MAC Lipstick" data-price="2300">MAC Lipstick ₹2300<div class="qty"><button onclick="updateQty(this,-1)">−</button><span>0</span><button onclick="updateQty(this,1)">+</button></div></div>
+  <div class="product-card mac" data-name="MAC Foundation" data-price="3200">MAC Foundation ₹3200<div class="qty"><button onclick="updateQty(this,-1)">−</button><span>0</span><button onclick="updateQty(this,1)">+</button></div></div>
+  <div class="product-card mac" data-name="MAC Mascara" data-price="2100">MAC Mascara ₹2100<div class="qty"><button onclick="updateQty(this,-1)">−</button><span>0</span><button onclick="updateQty(this,1)">+</button></div></div>
+  <div class="product-card mac" data-name="MAC Blush" data-price="2600">MAC Blush ₹2600<div class="qty"><button onclick="updateQty(this,-1)">−</button><span>0</span><button onclick="updateQty(this,1)">+</button></div></div>
+  <div class="product-card mac" data-name="MAC Compact" data-price="1900">MAC Compact ₹1900<div class="qty"><button onclick="updateQty(this,-1)">−</button><span>0</span><button onclick="updateQty(this,1)">+</button></div></div>
+
+  <!-- Lakme -->
+  <div class="product-card lakme" data-name="Lakme Kajal" data-price="210">Lakme Kajal ₹210<div class="qty"><button onclick="updateQty(this,-1)">−</button><span>0</span><button onclick="updateQty(this,1)">+</button></div></div>
+  <div class="product-card lakme" data-name="Lakme Foundation" data-price="550">Lakme Foundation ₹550<div class="qty"><button onclick="updateQty(this,-1)">−</button><span>0</span><button onclick="updateQty(this,1)">+</button></div></div>
+  <div class="product-card lakme" data-name="Lakme Lipstick" data-price="450">Lakme Lipstick ₹450<div class="qty"><button onclick="updateQty(this,-1)">−</button><span>0</span><button onclick="updateQty(this,1)">+</button></div></div>
+  <div class="product-card lakme" data-name="Lakme Sunscreen" data-price="299">Lakme Sunscreen ₹299<div class="qty"><button onclick="updateQty(this,-1)">−</button><span>0</span><button onclick="updateQty(this,1)">+</button></div></div>
+  <div class="product-card lakme" data-name="Lakme Compact" data-price="399">Lakme Compact ₹399<div class="qty"><button onclick="updateQty(this,-1)">−</button><span>0</span><button onclick="updateQty(this,1)">+</button></div></div>
+
+  <!-- Huda -->
+  <div class="product-card huda" data-name="Huda Palette" data-price="5200">Huda Palette ₹5200<div class="qty"><button onclick="updateQty(this,-1)">−</button><span>0</span><button onclick="updateQty(this,1)">+</button></div></div>
+  <div class="product-card huda" data-name="Huda Lipstick" data-price="2100">Huda Lipstick ₹2100<div class="qty"><button onclick="updateQty(this,-1)">−</button><span>0</span><button onclick="updateQty(this,1)">+</button></div></div>
+  <div class="product-card huda" data-name="Huda Foundation" data-price="3600">Huda Foundation ₹3600<div class="qty"><button onclick="updateQty(this,-1)">−</button><span>0</span><button onclick="updateQty(this,1)">+</button></div></div>
+  <div class="product-card huda" data-name="Huda Primer" data-price="3100">Huda Primer ₹3100<div class="qty"><button onclick="updateQty(this,-1)">−</button><span>0</span><button onclick="updateQty(this,1)">+</button></div></div>
+  <div class="product-card huda" data-name="Huda Concealer" data-price="2500">Huda Concealer ₹2500<div class="qty"><button onclick="updateQty(this,-1)">−</button><span>0</span><button onclick="updateQty(this,1)">+</button></div></div>
+
+  <!-- Faces -->
+  <div class="product-card faces" data-name="Faces Kajal" data-price="249">Faces Kajal ₹249<div class="qty"><button onclick="updateQty(this,-1)">−</button><span>0</span><button onclick="updateQty(this,1)">+</button></div></div>
+  <div class="product-card faces" data-name="Faces Lipstick" data-price="399">Faces Lipstick ₹399<div class="qty"><button onclick="updateQty(this,-1)">−</button><span>0</span><button onclick="updateQty(this,1)">+</button></div></div>
+  <div class="product-card faces" data-name="Faces Foundation" data-price="699">Faces Foundation ₹699<div class="qty"><button onclick="updateQty(this,-1)">−</button><span>0</span><button onclick="updateQty(this,1)">+</button></div></div>
+  <div class="product-card faces" data-name="Faces Blush" data-price="499">Faces Blush ₹499<div class="qty"><button onclick="updateQty(this,-1)">−</button><span>0</span><button onclick="updateQty(this,1)">+</button></div></div>
+  <div class="product-card faces" data-name="Faces Compact" data-price="349">Faces Compact ₹349<div class="qty"><button onclick="updateQty(this,-1)">−</button><span>0</span><button onclick="updateQty(this,1)">+</button></div></div>
+</section>
+
+<!-- Cart -->
+<div class="cart-panel" id="cart">
+  <h2>Your Cart</h2>
+  <div id="cart-items"></div>
+  <h3>Total: ₹<span id="total-price">0</span></h3>
+  <button class="buy-btn">Buy Now</button>
+  <button class="back-btn" onclick="toggleCart()">⬅ Go Back</button>
+  <button class="clear-btn" onclick="clearCart()">🗑️ Clear Cart</button>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

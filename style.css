@@ -1,0 +1,282 @@
+* { box-sizing:border-box; font-family:Poppins,sans-serif; margin:0; padding:0; }
+
+body { background:#fff5f7; color:#333; }
+
+/* Navbar */
+.navbar {
+  display:flex; gap:20px; align-items:center;
+  padding:15px 40px; border-bottom:1px solid #eee;
+  background:linear-gradient(to right, #ff7eb3, #ff758c);
+  color:white;
+}
+.logo { font-size:24px; font-weight:bold; }
+.search {
+  flex:1; padding:8px 15px; border-radius:20px;
+  border:none; outline:none;
+}
+.cart-icon { cursor:pointer; font-size:18px; font-weight:bold; }
+/* Menu Dropdown */
+.menu-dropdown {
+  position: relative;
+  display: inline-block;
+}
+
+.menu-btn {
+  background: transparent;
+  border: none;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+.menu-content {
+  display: none;
+  position: absolute;
+  top: 40px;
+  right: 0; /* align to right edge of menu button */
+  background: white;
+  min-width: 250px;
+  max-width: 300px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+  border-radius: 10px;
+  overflow: hidden;
+  z-index: 1000;
+  max-height: 400px;
+  overflow-y: auto;
+}
+
+
+.menu-section {
+  border-bottom: 1px solid #eee;
+}
+
+.menu-section:last-child {
+  border-bottom: none;
+}
+
+.menu-header {
+  padding: 10px 15px;
+  cursor: pointer;
+  font-weight: bold;
+  color: #ff4d6d;
+  background: #fff0f3;
+}
+
+.menu-header:hover {
+  background: #ffe6eb;
+}
+
+.menu-items {
+  display: none;
+  padding-left: 15px;
+}
+
+.menu-item {
+  padding: 5px 0;
+  cursor: pointer;
+  color: #333;
+  transition: 0.2s;
+}
+
+.menu-item:hover {
+  color: #ff4d6d;
+}
+
+
+/* Hero */
+.hero {
+  padding:60px 20px; text-align:center;
+  background:linear-gradient(to right, #ffccd5, #ffe0e9);
+  color:#ff4d6d;
+  border-radius:0 0 40px 40px;
+}
+.hero-content h1 { font-size:42px; margin-bottom:10px; }
+.hero-content p { font-size:18px; margin-bottom:20px; }
+.hero-content button {
+  padding:12px 25px; font-size:16px; 
+  border:none; border-radius:25px; background:#ff4d6d;
+  color:white; cursor:pointer; box-shadow:0 5px 15px rgba(255,77,109,.3);
+  transition:0.3s;
+}
+.hero-content button:hover { transform:scale(1.05); }
+
+/* About */
+.about {
+  padding:50px 20px; text-align:center;
+  background:#fff0f3; border-radius:20px; margin:30px 15px;
+}
+.about h2 { font-size:28px; color:#ff4d6d; margin-bottom:15px; }
+.about p { font-size:16px; max-width:700px; margin:0 auto; line-height:1.6; }
+
+/* Brands */
+.brands {
+  display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+  gap:20px; padding:30px;
+}
+.brand-card {
+  background:white; padding:25px;
+  text-align:center; border-radius:12px;
+  cursor:pointer; font-weight:600;
+  transition:0.3s; box-shadow:0 4px 10px rgba(0,0,0,.05);
+}
+.brand-card:hover { transform:scale(1.05); box-shadow:0 6px 15px rgba(0,0,0,.1); }
+
+/* Products */
+.products {
+  padding:30px;
+  display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+  gap:25px;
+}
+.product-card {
+  background:white; padding:15px;
+  border-radius:12px; text-align:center;
+  box-shadow:0 4px 10px rgba(0,0,0,.05);
+  transition:0.3s;
+}
+.product-card:hover { transform:translateY(-5px); box-shadow:0 10px 20px rgba(0,0,0,.08); }
+
+.qty {
+  margin-top:10px; display:flex; justify-content:center; gap:10px;
+}
+.qty button {
+  width:30px; height:30px;
+  border:none; background:#ff4d6d;
+  color:white; border-radius:50%; cursor:pointer;
+  transition:0.2s;
+}
+.qty button:hover { transform:scale(1.1); }
+
+/* Cart Panel */
+.cart-panel {
+  position:fixed; right:-350px; top:0;
+  width:350px; height:100%;
+  background:white; padding:20px;
+  box-shadow:-4px 0 10px rgba(0,0,0,.1);
+  transition:.3s;
+  overflow-y:auto;
+}
+.cart-panel.open { right:0; }
+.buy-btn, .back-btn {
+  width:100%; padding:12px; margin-top:10px;
+  border:none; border-radius:6px;
+  font-weight:bold; cursor:pointer;
+}
+.buy-btn { background:#ff4d6d; color:white; }
+.back-btn { background:#eee; color:#333; }
+
+.clear-btn {
+  width:100%; padding:12px; margin-top:10px;
+  border:none; border-radius:6px;
+  background:#ff758c; color:white; font-weight:bold;
+  cursor:pointer;
+  transition:0.3s;
+}
+.clear-btn:hover { background:#ff4
+
+
+/* Login Page Styles */
+/* Centered full-page login container */
+.login-body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  background: linear-gradient(to right, #ffccd5, #ffe0e9);
+  font-family: 'Poppins', sans-serif;
+}
+
+/* Container for the login box with soft animation */
+.login-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+}
+
+/* Login Box */
+/* Full-page center */
+body.login-body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  background: #f7f7f7;
+  font-family: 'Poppins', sans-serif;
+}
+
+/* Login box */
+.login-box {
+  background: white;
+  padding: 40px 35px;
+  border-radius: 20px;
+  box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+  width: 320px;
+  text-align: center;
+}
+
+.login-box h2 {
+  margin-bottom: 30px;
+  color: #333;
+}
+
+/* Inputs */
+.input-group {
+  margin-bottom: 20px;
+}
+.input-group input {
+  width: 100%;
+  padding: 12px 15px;
+  border-radius: 12px;
+  border: 1px solid #ddd;
+  outline: none;
+  font-size: 15px;
+  transition: 0.3s;
+}
+.input-group input:focus {
+  border-color: #ff4d6d;
+  box-shadow: 0 4px 15px rgba(255,77,109,0.2);
+}
+
+/* Remember me */
+.remember {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 25px;
+  font-size: 14px;
+  color: #555;
+}
+
+/* Gradient button */
+.login-box button {
+  width: 100%;
+  padding: 12px;
+  border: none;
+  border-radius: 25px;
+  font-size: 16px;
+  font-weight: bold;
+  color: white;
+  background: linear-gradient(90deg, #ffb347, #ff758c);
+  cursor: pointer;
+  transition: 0.3s;
+}
+.login-box button:hover {
+  transform: scale(1.05);
+  box-shadow: 0 6px 20px rgba(255,117,140,0.4);
+}
+
+/* Links */
+.forgot a, .signup a {
+  font-size: 13px;
+  text-decoration: none;
+  color: #ff4d6d;
+}
+.forgot a:hover, .signup a:hover {
+  text-decoration: underline;
+}
+.signup {
+  margin-top: 15px;
+  font-size: 14px;
+  color: #555;
+}
